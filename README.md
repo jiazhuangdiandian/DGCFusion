@@ -19,7 +19,7 @@ DGCFusion takes a registered infrared and visible image pair and produces a fuse
 
 ## Installation
 
-The recorded CPU test environment used Python 3.12, PyTorch 2.6.0 and torchvision 0.21.0. From a fresh Python environment, clone the repository and install the dependencies. For CUDA, install the PyTorch and torchvision builds that match your system first.
+The test environment used Python 3.12, PyTorch 2.6.0 and torchvision 0.21.0. From a fresh Python environment, clone the repository and install the dependencies. For CUDA, install the PyTorch and torchvision builds that match your system first.
 
 ```bash
 git clone https://github.com/jiazhuangdiandian/DGCFusion.git
