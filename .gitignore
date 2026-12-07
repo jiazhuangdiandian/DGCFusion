@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+/datasets/
+/CACHE/
+/OUTPUT/
+/weights/*.pth
+/weights/*.download
+/CHECKPOINT/*
+!/CHECKPOINT/dual_stream_coupled_fusion_depth/
+/CHECKPOINT/dual_stream_coupled_fusion_depth/*
+!/CHECKPOINT/dual_stream_coupled_fusion_depth/final_model.pth

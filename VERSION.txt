@@ -1,0 +1,5 @@
+DualStreamCoupledFusionDepth 1.0
+2026-10-23
+Separate VIS/IR image-depth task streams with intermediate geometry-conditioned window exchange.
+Two per-modality depth predictions; own-teacher ordinal/band supervision; fusion-priority auxiliary gradients.
+Train-only workflow; frozen Depth Anything V2 Small; no extra depth labels or mandatory depth-usage floor.

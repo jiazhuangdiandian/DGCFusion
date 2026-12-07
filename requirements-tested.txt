@@ -1,0 +1,9 @@
+# Versions used for the Windows Python 3.12 CPU verification.
+# Install the torch/torchvision build appropriate to your CPU/CUDA first.
+torch==2.6.0
+torchvision==0.21.0
+numpy==2.5.2
+Pillow==12.3.0
+einops==0.8.1
+tqdm==4.67.1
+opencv-python-headless==4.11.0.86
