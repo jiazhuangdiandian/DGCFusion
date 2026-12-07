@@ -62,27 +62,6 @@ The default device setting selects CUDA when available and otherwise runs on CPU
 
 Add `--no-save-diagnostics` to skip the depth exports. The depth maps use a relative scale. The losses in `report.json` describe the training objectives and should be interpreted separately from benchmark fusion-quality scores.
 
-## How DGCFusion works
-
-```mermaid
-flowchart LR
-    V[Visible RGB] --> VT[Visible image and depth streams]
-    I[Infrared] --> IT[Infrared image and depth streams]
-    V --> VP[Visible depth prior]
-    I --> IP[Infrared depth prior]
-    VP --> VT
-    IP --> IT
-    VT --> X[Geometry-conditioned window exchange]
-    IT --> X
-    X --> V2[Next visible coupling stage]
-    X --> I2[Next infrared coupling stage]
-    V2 --> D[Fusion decoder]
-    I2 --> D
-    D --> Y[Fused luminance]
-```
-
-The frozen Depth Anything V2 Small teacher produces each prior independently. Within each modality, image and depth-task features interact. Across modalities, the network uses both feature types to match corresponding windows and exchanges image features in both directions. Each depth branch learns from its own teacher's local depth ordering and a tolerance band. A fusion-priority gradient policy handles conflicts between the main fusion objective and the auxiliary depth objective. See the [architecture notes](docs/ARCHITECTURE.md) and [supervision and gradient policy](docs/ROBUST_SUPERVISION.md) for the details.
-
 ## Training and verification
 
 Start a separate run to preserve the supplied checkpoint. Training prepares the depth cache on the first run and reuses matching entries on subsequent runs.
@@ -98,7 +77,3 @@ To inspect the available training options or run the implementation checks on sy
 python train.py --help
 python smoke_test.py
 ```
-
-## Acknowledgments
-
-DGCFusion uses [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) as its frozen relative-depth teacher. The bundled upstream code is accompanied by its [license](third_party/DEPTH_ANYTHING_V2_LICENSE). The image–task interaction draws on [MRFS](https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_MRFS_Mutually_Reinforcing_Image_Fusion_and_Segmentation_CVPR_2024_paper.html); the [method comparison](docs/MRFS_MAPPING.md) explains how DGCFusion uses a depth task in each modality.
